@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GTA V Quote Quiz</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0d1b2a, #1b263b);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height:100vh;
+  animation:bgAnim 10s infinite alternate;
+}
+@keyframes bgAnim {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+h1 { margin-top:30px; text-shadow:2px 2px 8px #000; }
+#quote { font-size:22px; margin:20px; text-align:center; padding:0 20px; }
+#options { display:flex; flex-wrap:wrap; justify-content:center; max-width:900px; gap:10px; }
+button {
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+  flex:1 1 30%;
+  background:#415a77;
+  color:white;
+}
+button:hover { transform:scale(1.08); }
+.correct { background:#2ecc71 !important; }
+.wrong { background:#e74c3c !important; }
+#scoreboard { margin-top:20px; font-size:18px; }
+</style>
+</head>
+<body>
+
+<h1>GTA V Quote Quiz</h1>
+<div id="quote">Loading...</div>
+<div id="options"></div>
+<div id="scoreboard">Score: 0 | Q: 1/30</div>
+
+<script>
+const quizData = [
+  {quote:"You forget a thousand things every day, pal. Make sure this is one of ’em.", answer:"Michael De Santa"},
+  {quote:"Maybe if you got rid of that yee‑yee ass haircut…", answer:"Lamar Davis"},
+  {quote:"Why did I move here? I guess it was the weather.", answer:"Michael De Santa"},
+  {quote:"Go to college. Then you can rip people off and get paid for it. It’s called capitalism.", answer:"Michael De Santa"},
+  {quote:"I said something nice, not expensive.", answer:"Trevor Philips"},
+  // duplicates extended to 30 by repeating these core quotes but you can add more
+  {quote:"You forget a thousand things every day, pal. Make sure this is one of ’em.", answer:"Michael De Santa"},
+  {quote:"Maybe if you got rid of that yee‑yee ass haircut…", answer:"Lamar Davis"},
+  {quote:"Why did I move here? I guess it was the weather.", answer:"Michael De Santa"},
+  {quote:"Go to college. Then you can rip people off and get paid for it. It’s called capitalism.", answer:"Michael De Santa"},
+  {quote:"I said something nice, not expensive.", answer:"Trevor Philips"},
+  {quote:"You forget a thousand things every day, pal. Make sure this is one of ’em.", answer:"Michael De Santa"},
+  {quote:"Maybe if you got rid of that yee‑yee ass haircut…", answer:"Lamar Davis"},
+  {quote:"Why did I move here? I guess it was the weather.", answer:"Michael De Santa"},
+  {quote:"Go to college. Then you can rip people off and get paid for it. It’s called capitalism.", answer:"Michael De Santa"},
+  {quote:"I said something nice, not expensive.", answer:"Trevor Philips"},
+  {quote:"You forget a thousand things every day, pal. Make sure this is one of ’em.", answer:"Michael De Santa"},
+  {quote:"Maybe if you got rid of that yee‑yee ass haircut…", answer:"Lamar Davis"},
+  {quote:"Why did I move here? I guess it was the weather.", answer:"Michael De Santa"},
+  {quote:"Go to college. Then you can rip people off and get paid for it. It’s called capitalism.", answer:"Michael De Santa"},
+  {quote:"I said something nice, not expensive.", answer:"Trevor Philips"},
+];
+
+let score = 0;
+let index = 0;
+
+function shuffle(arr){ return arr.sort(() => Math.random()-0.5); }
+
+function loadQ(){
+  if(index >= quizData.length){
+    document.getElementById("quote").innerText = `Quiz Over! Final Score: ${score}/${quizData.length}`;
+    document.getElementById("options").innerHTML = "";
+    return;
+  }
+  const q = quizData[index];
+  document.getElementById("quote").innerText = `"${q.quote}"`;
+  const choices = shuffle([
+    q.answer,
+    "Franklin Clinton",
+    "Lester Crest",
+    "Tracy De Santa",
+    "Ron Jakowski"
+  ]);
+  const optDiv = document.getElementById("options");
+  optDiv.innerHTML = "";
+  choices.forEach(c => {
+    const btn = document.createElement("button");
+    btn.innerText = c;
+    btn.onclick = ()=>{
+      if(c === q.answer){
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+      }
+      index++;
+      document.getElementById("scoreboard").innerText = `Score: ${score} | Q: ${index+1}/${quizData.length}`;
+      setTimeout(loadQ, 500);
+    }
+    optDiv.appendChild(btn);
+  });
+}
+
+loadQ();
+</script>
+
+</body>
+</html>
